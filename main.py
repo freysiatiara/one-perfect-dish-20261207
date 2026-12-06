@@ -51,6 +51,13 @@ def validate(text):
         raise ValueError("recipe must not be blank")
     if not 1 <= len(text) <= 1000:
         raise ValueError("recipe must be 1-1000 characters")
+    for char in text:
+        code = ord(char)
+        if code < 0x20 and char not in ("\n", "\t"):
+            raise ValueError(
+                "recipe must not contain invisible control characters "
+                "(only newline and tab are allowed)"
+            )
 
 
 def main():
